@@ -1,0 +1,30 @@
+# Copyright and license of every file of this repository, in the REUSE 3.3 format
+# (https://reuse.software/spec-3.3/). NOTICE states the same in prose. No file carries a header
+# of its own: the policy packs, the evidence models, the input schemas and the test vectors are
+# bound by their digests, so the information is kept here, and this file takes precedence over
+# anything a file says.
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Andrea Venè"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+# The evidence models and the Markdown documents under docs/design/. NOTICE also offers the code
+# blocks and examples inside them under MIT OR Apache-2.0, which a file-level annotation cannot
+# express.
+[[annotations]]
+path = ["profiles/*/*/evidence-model.md", "docs/design/**.md"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Andrea Venè"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Third-party test vectors of the json-canonicalization project
+# (https://github.com/cyberphone/json-canonicalization), kept unmodified under the Apache License,
+# Version 2.0 alone, as NOTICE states.
+[[annotations]]
+path = "tests/vectors/json-canonicalization/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2018 Anders Rundgren"
+SPDX-License-Identifier = "Apache-2.0"

@@ -1,0 +1,7 @@
+# This repository is not a Python package: it has no [project] section, and the tools use the
+# standard library only. The file holds the configuration of the linter and the formatter, pinned
+# in requirements-dev.txt, with the line length and the Python version of the published
+# repositories.
+[tool.ruff]
+line-length = 120
+target-version = "py311"

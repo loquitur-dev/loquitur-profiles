@@ -1,0 +1,113 @@
+{
+  "asset_type": "fund_nav",
+  "bundle_id": "bundle_3fc97121ee67d4f7b28a2da37d37db9d",
+  "class_posture": [
+    {
+      "conflicting": true,
+      "document_class": "administrator_nav_statement",
+      "present": true,
+      "recommended": false,
+      "required": true,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "fund_valuation_policy",
+      "present": true,
+      "recommended": false,
+      "required": true,
+      "stale": false
+    },
+    {
+      "conflicting": true,
+      "document_class": "unit_register_extract",
+      "present": true,
+      "recommended": true,
+      "required": false,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "portfolio_holdings_report",
+      "present": false,
+      "recommended": true,
+      "required": false,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "audited_financial_statements",
+      "present": false,
+      "recommended": true,
+      "required": false,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "independent_valuation_report",
+      "present": false,
+      "recommended": true,
+      "required": false,
+      "stale": false
+    }
+  ],
+  "conflicting_document_classes": [
+    "administrator_nav_statement",
+    "unit_register_extract"
+  ],
+  "conflicting_source_groups": [
+    {
+      "claim_type": "units_outstanding",
+      "document_classes": [
+        "administrator_nav_statement",
+        "unit_register_extract"
+      ]
+    }
+  ],
+  "coverage": {
+    "recommended_pct": 25,
+    "recommended_present": 1,
+    "recommended_total": 4,
+    "required_pct": 100,
+    "required_present": 2,
+    "required_total": 2
+  },
+  "coverage_status": "blocked",
+  "document_classes": [],
+  "missing_recommended_document_classes": [
+    "portfolio_holdings_report",
+    "audited_financial_statements",
+    "independent_valuation_report"
+  ],
+  "missing_required_document_classes": [],
+  "object_type": "coverage_summary",
+  "present_document_classes": [
+    "administrator_nav_statement",
+    "fund_valuation_policy",
+    "unit_register_extract"
+  ],
+  "readiness": {
+    "blockers": [
+      "Two documents disagree on a claim."
+    ],
+    "blocking_reasons": [],
+    "publish_ready": false,
+    "status": "review",
+    "verify_ready": true,
+    "warnings": [],
+    "warnings_detail": []
+  },
+  "recommended_document_classes": [
+    "unit_register_extract",
+    "portfolio_holdings_report",
+    "audited_financial_statements",
+    "independent_valuation_report"
+  ],
+  "required_document_classes": [
+    "administrator_nav_statement",
+    "fund_valuation_policy"
+  ],
+  "schema_version": "v2",
+  "stale_document_classes": [],
+  "stale_documents": []
+}

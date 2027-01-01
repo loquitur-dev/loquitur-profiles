@@ -1,0 +1,36 @@
+{
+  "asset_type": "property",
+  "bundle_id": "bundle_5438b82181c0db5d4afda826d5e98011",
+  "claims_coverage_delta": null,
+  "current_bundle_id": "bundle_5438b82181c0db5d4afda826d5e98011",
+  "evidence_added": [],
+  "evidence_count_delta": null,
+  "evidence_removed": [],
+  "fields_changed": [
+    "appraised_value",
+    "ltv_bps"
+  ],
+  "freshness_changes": null,
+  "mark_changed": true,
+  "mark_delta_k": null,
+  "mark_delta_pct": 0.06,
+  "material_change": true,
+  "materiality_basis": {
+    "claim_type": "appraised_value",
+    "delta_bps": 600
+  },
+  "materiality_threshold": {
+    "metric": "appraised_value_delta_bps",
+    "threshold": 500,
+    "unit": "bps"
+  },
+  "object_type": "change_summary",
+  "previous_bundle_id": "bundle_193b52ca3333e024e59eb0b1c6148ef2",
+  "schema_version": "v2",
+  "snapshot_seq_current": 2,
+  "snapshot_seq_previous": 1,
+  "supersedes_bundle_id": "bundle_193b52ca3333e024e59eb0b1c6148ef2",
+  "verdict_changed": null,
+  "verdict_current": "WARN",
+  "verdict_previous": null
+}

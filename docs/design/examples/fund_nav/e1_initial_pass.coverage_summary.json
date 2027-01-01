@@ -1,0 +1,100 @@
+{
+  "asset_type": "fund_nav",
+  "bundle_id": "bundle_067453f86ea651959a814a574a551860",
+  "class_posture": [
+    {
+      "conflicting": false,
+      "document_class": "administrator_nav_statement",
+      "present": true,
+      "recommended": false,
+      "required": true,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "fund_valuation_policy",
+      "present": true,
+      "recommended": false,
+      "required": true,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "unit_register_extract",
+      "present": false,
+      "recommended": true,
+      "required": false,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "portfolio_holdings_report",
+      "present": false,
+      "recommended": true,
+      "required": false,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "audited_financial_statements",
+      "present": false,
+      "recommended": true,
+      "required": false,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "independent_valuation_report",
+      "present": false,
+      "recommended": true,
+      "required": false,
+      "stale": false
+    }
+  ],
+  "conflicting_document_classes": [],
+  "conflicting_source_groups": [],
+  "coverage": {
+    "recommended_pct": 0,
+    "recommended_present": 0,
+    "recommended_total": 4,
+    "required_pct": 100,
+    "required_present": 2,
+    "required_total": 2
+  },
+  "coverage_status": "ready",
+  "document_classes": [],
+  "missing_recommended_document_classes": [
+    "unit_register_extract",
+    "portfolio_holdings_report",
+    "audited_financial_statements",
+    "independent_valuation_report"
+  ],
+  "missing_required_document_classes": [],
+  "object_type": "coverage_summary",
+  "present_document_classes": [
+    "administrator_nav_statement",
+    "fund_valuation_policy"
+  ],
+  "readiness": {
+    "blockers": [],
+    "blocking_reasons": [],
+    "publish_ready": true,
+    "status": "pass",
+    "verify_ready": true,
+    "warnings": [],
+    "warnings_detail": []
+  },
+  "recommended_document_classes": [
+    "unit_register_extract",
+    "portfolio_holdings_report",
+    "audited_financial_statements",
+    "independent_valuation_report"
+  ],
+  "required_document_classes": [
+    "administrator_nav_statement",
+    "fund_valuation_policy"
+  ],
+  "schema_version": "v2",
+  "stale_document_classes": [],
+  "stale_documents": []
+}

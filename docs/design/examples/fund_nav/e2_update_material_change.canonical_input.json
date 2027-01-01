@@ -1,0 +1,140 @@
+{
+  "schema_version": "loquitur.fund_nav.input.v2",
+  "workflow": "fund_nav_update",
+  "evaluation_clock": "2026-10-12T09:00:00Z",
+  "parameter_set": "equity_other",
+  "subject": {
+    "scheme": "issuer_class_ref",
+    "id": "example-fund-a-class-x"
+  },
+  "claims": {
+    "share_class_id": {
+      "value": "example-fund-a-class-x",
+      "support": [
+        {
+          "document": "documents/nav_statement_2026_09.pdf",
+          "locator": "p.1, table 1, row 1",
+          "found": "example-fund-a-class-x"
+        }
+      ]
+    },
+    "valuation_date": {
+      "value": "2026-09-30",
+      "support": [
+        {
+          "document": "documents/nav_statement_2026_09.pdf",
+          "locator": "p.1, table 1, row 1",
+          "found": "2026-09-30"
+        }
+      ]
+    },
+    "reporting_currency": {
+      "value": "EUR",
+      "support": [
+        {
+          "document": "documents/nav_statement_2026_09.pdf",
+          "locator": "p.1, table 1, row 1",
+          "found": "EUR"
+        }
+      ]
+    },
+    "nav_frequency": {
+      "value": "monthly",
+      "support": [
+        {
+          "document": "documents/valuation_policy.pdf",
+          "locator": "s.4.2",
+          "found": "monthly"
+        }
+      ]
+    },
+    "nav_per_unit": {
+      "value": "10.2345",
+      "support": [
+        {
+          "document": "documents/nav_statement_2026_09.pdf",
+          "locator": "p.1, table 1, row 1",
+          "found": "10.2345"
+        }
+      ]
+    },
+    "units_outstanding": {
+      "value": "1000000.0000",
+      "support": [
+        {
+          "document": "documents/nav_statement_2026_09.pdf",
+          "locator": "p.1, table 1, row 1",
+          "found": "1000000.0000"
+        }
+      ]
+    },
+    "net_assets_total": {
+      "value": "10234500.00",
+      "support": [
+        {
+          "document": "documents/nav_statement_2026_09.pdf",
+          "locator": "p.1, table 1, row 1",
+          "found": "10234500.00"
+        }
+      ]
+    },
+    "net_assets_scope": {
+      "value": "share_class",
+      "support": [
+        {
+          "document": "documents/nav_statement_2026_09.pdf",
+          "locator": "p.1, table 1, row 1",
+          "found": "share_class"
+        }
+      ]
+    },
+    "valuation_method_basis": {
+      "value": "administrator_calculated",
+      "support": [
+        {
+          "document": "documents/valuation_policy.pdf",
+          "locator": "s.4.2",
+          "found": "administrator_calculated"
+        }
+      ]
+    },
+    "calculating_party_class": {
+      "value": "administrator",
+      "support": [
+        {
+          "document": "documents/nav_statement_2026_09.pdf",
+          "locator": "p.1, table 1, row 1",
+          "found": "administrator"
+        }
+      ]
+    }
+  },
+  "documents": {
+    "documents/nav_statement_2026_09.pdf": {
+      "class": "administrator_nav_statement",
+      "as_of": "2026-09-30"
+    },
+    "documents/valuation_policy.pdf": {
+      "class": "fund_valuation_policy",
+      "as_of": "2026-01-15"
+    }
+  },
+  "predecessor": {
+    "bundle_id": "bundle_067453f86ea651959a814a574a551860",
+    "snapshot_seq": 1,
+    "manifest_sha256": "sha256:5115df899cb0df02f4869f997a2f04037c5f522ecf98cd8cbff3bbe9f5fa5c93",
+    "parameter_set": "equity_other",
+    "valuation_date": "2026-08-31",
+    "claims": {
+      "share_class_id": "example-fund-a-class-x",
+      "reporting_currency": "EUR",
+      "nav_frequency": "monthly",
+      "nav_per_unit": "9.6450",
+      "units_outstanding": "1000000.0000",
+      "net_assets_total": "9645000.00",
+      "net_assets_scope": "share_class",
+      "valuation_method_basis": "administrator_calculated",
+      "calculating_party_class": "administrator"
+    }
+  }
+}

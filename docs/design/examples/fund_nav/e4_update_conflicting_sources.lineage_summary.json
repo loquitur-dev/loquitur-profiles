@@ -1,0 +1,18 @@
+{
+  "asset_type": "fund_nav",
+  "continuity_status": "linked",
+  "current_bundle_id": "bundle_3fc97121ee67d4f7b28a2da37d37db9d",
+  "current_snapshot_seq": 3,
+  "effective_date_current": "2026-10-31",
+  "effective_date_previous": "2026-09-30",
+  "history_count": 3,
+  "latest_bundle_id": "bundle_3fc97121ee67d4f7b28a2da37d37db9d",
+  "latest_for_asset": true,
+  "latest_snapshot_seq": 3,
+  "object_type": "lineage_summary",
+  "previous_bundle_id": "bundle_083947c65129eb86123a457e987472d9",
+  "previous_snapshot_seq": 2,
+  "schema_version": "v2",
+  "superseded_by": null,
+  "supersedes": "bundle_083947c65129eb86123a457e987472d9"
+}

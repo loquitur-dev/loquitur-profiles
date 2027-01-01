@@ -1,0 +1,7 @@
+# Test dependencies for loquitur-profiles. The tools use the standard library only; the tests run under pytest, the
+# schemas of the examples are checked with jsonschema, the workflows are parsed with pyyaml for the pinning test, and
+# the linter is pinned as in the sibling repositories.
+pytest>=8,<10
+jsonschema>=4.21,<5
+pyyaml>=6.0.3,<7
+ruff==0.15.12

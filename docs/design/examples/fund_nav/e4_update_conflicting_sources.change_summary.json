@@ -1,0 +1,29 @@
+{
+  "asset_type": "fund_nav",
+  "bundle_id": "bundle_3fc97121ee67d4f7b28a2da37d37db9d",
+  "claims_coverage_delta": null,
+  "current_bundle_id": "bundle_3fc97121ee67d4f7b28a2da37d37db9d",
+  "evidence_added": [],
+  "evidence_count_delta": null,
+  "evidence_removed": [],
+  "fields_changed": [
+    "nav_per_unit",
+    "net_assets_total"
+  ],
+  "freshness_changes": null,
+  "mark_changed": true,
+  "mark_delta_k": null,
+  "mark_delta_pct": 0.006,
+  "material_change": false,
+  "materiality_basis": null,
+  "materiality_threshold": null,
+  "object_type": "change_summary",
+  "previous_bundle_id": "bundle_083947c65129eb86123a457e987472d9",
+  "schema_version": "v2",
+  "snapshot_seq_current": 3,
+  "snapshot_seq_previous": 2,
+  "supersedes_bundle_id": "bundle_083947c65129eb86123a457e987472d9",
+  "verdict_changed": null,
+  "verdict_current": "REVIEW",
+  "verdict_previous": null
+}

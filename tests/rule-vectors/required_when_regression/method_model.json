@@ -1,0 +1,160 @@
+{
+  "vector_format": "loquitur.profile_rule_vector.v1",
+  "id": "required_when_regression.method_model",
+  "kind": "required_when_regression",
+  "category": "just_outside",
+  "description": "A model method requires the independent report, which is missing.",
+  "profile": {
+    "policy_id": "loquitur.policy.fund_nav",
+    "version": "1.0.0-preview.3",
+    "policy_pack_sha256": "sha256:a379c92ce507ad7fd428b61b477c28db893ee20b1c1d24af3978f25c984f7afc"
+  },
+  "members": [
+    "canonical_input.json",
+    "documents/nav_statement_2026_08.pdf",
+    "documents/valuation_policy.pdf"
+  ],
+  "canonical_input": {
+    "schema_version": "loquitur.fund_nav.input.v2",
+    "workflow": "fund_nav_initial",
+    "evaluation_clock": "2026-09-14T09:00:00Z",
+    "parameter_set": "equity_other",
+    "subject": {
+      "scheme": "issuer_class_ref",
+      "id": "example-fund-a-class-x"
+    },
+    "claims": {
+      "share_class_id": {
+        "value": "example-fund-a-class-x",
+        "support": [
+          {
+            "document": "documents/nav_statement_2026_08.pdf",
+            "locator": "p.1, table 1, row 1",
+            "found": "example-fund-a-class-x"
+          }
+        ]
+      },
+      "valuation_date": {
+        "value": "2026-08-31",
+        "support": [
+          {
+            "document": "documents/nav_statement_2026_08.pdf",
+            "locator": "p.1, table 1, row 1",
+            "found": "2026-08-31"
+          }
+        ]
+      },
+      "reporting_currency": {
+        "value": "EUR",
+        "support": [
+          {
+            "document": "documents/nav_statement_2026_08.pdf",
+            "locator": "p.1, table 1, row 1",
+            "found": "EUR"
+          }
+        ]
+      },
+      "nav_frequency": {
+        "value": "monthly",
+        "support": [
+          {
+            "document": "documents/valuation_policy.pdf",
+            "locator": "s.4.2",
+            "found": "monthly"
+          }
+        ]
+      },
+      "nav_per_unit": {
+        "value": "9.6450",
+        "support": [
+          {
+            "document": "documents/nav_statement_2026_08.pdf",
+            "locator": "p.1, table 1, row 1",
+            "found": "9.6450"
+          }
+        ]
+      },
+      "units_outstanding": {
+        "value": "1000000.0000",
+        "support": [
+          {
+            "document": "documents/nav_statement_2026_08.pdf",
+            "locator": "p.1, table 1, row 1",
+            "found": "1000000.0000"
+          }
+        ]
+      },
+      "net_assets_total": {
+        "value": "9645000.00",
+        "support": [
+          {
+            "document": "documents/nav_statement_2026_08.pdf",
+            "locator": "p.1, table 1, row 1",
+            "found": "9645000.00"
+          }
+        ]
+      },
+      "net_assets_scope": {
+        "value": "share_class",
+        "support": [
+          {
+            "document": "documents/nav_statement_2026_08.pdf",
+            "locator": "p.1, table 1, row 1",
+            "found": "share_class"
+          }
+        ]
+      },
+      "valuation_method_basis": {
+        "value": "mark_to_model",
+        "support": [
+          {
+            "document": "documents/valuation_policy.pdf",
+            "locator": "s.4.2",
+            "found": "mark_to_model"
+          }
+        ]
+      },
+      "calculating_party_class": {
+        "value": "administrator",
+        "support": [
+          {
+            "document": "documents/nav_statement_2026_08.pdf",
+            "locator": "p.1, table 1, row 1",
+            "found": "administrator"
+          }
+        ]
+      }
+    },
+    "documents": {
+      "documents/nav_statement_2026_08.pdf": {
+        "class": "administrator_nav_statement",
+        "as_of": "2026-08-31"
+      },
+      "documents/valuation_policy.pdf": {
+        "class": "fund_valuation_policy",
+        "as_of": "2026-01-15"
+      }
+    },
+    "predecessor": null
+  },
+  "expected": {
+    "refusal": null,
+    "rules": [
+      {
+        "rule_id": "FN-003",
+        "result": "review",
+        "codes": [
+          "NEEDS_REVIEW"
+        ]
+      }
+    ],
+    "rules_exhaustive": false,
+    "claim_levels": {},
+    "codes": [
+      "FRESHNESS_OK",
+      "NEEDS_REVIEW",
+      "REQUIRED_CLAIMS_PRESENT"
+    ],
+    "status": "review"
+  }
+}

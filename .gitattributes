@@ -1,0 +1,14 @@
+# The digests of the releases commit to file bytes: the evidence model of a release is hashed as
+# stored, and the third-party test vectors are pinned by SHA-256, so a checkout that rewrites line
+# endings changes what the indexes, the lock and the tests pin. With core.autocrlf=true and no
+# .gitattributes, a clone on Windows rewrites line endings, and every digest over those files
+# stops matching the bytes that were committed. Normalizing to LF makes the working tree
+# identical on every platform.
+* text=auto eol=lf
+
+# Never touched: any translation here corrupts the artifact.
+*.zip binary
+*.bin binary
+*.pdf binary
+*.png binary
+*.jpg binary

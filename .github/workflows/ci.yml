@@ -1,0 +1,175 @@
+name: ci
+on:
+  # Pushes to main, and pull requests. A push of any tag runs this workflow, and scans the whole history (job
+  # publication), except a release tag vX.Y.Z: release.yml calls this workflow on that commit, and a second run would
+  # only repeat it. With `branches` set, a tag push runs the workflow only through a `tags` filter, and GitHub takes
+  # `tags` or `tags-ignore`, not both: so `tags` names every tag, then excludes the release ones.
+  push:
+    branches: [main]
+    tags: ["**", "!v[0-9]+.[0-9]+.[0-9]+"]
+  pull_request:
+  workflow_call:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # The protocol checkout the examples are validated against: the public tag v0.1.1, which must name this full
+  # commit id; a tag moved to another commit fails the job.
+  PROTOCOL_TAG: v0.1.1
+  PROTOCOL_COMMIT: c9c4641e2264c7f8f04f03e9030a58ea6f36696b
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with: { python-version: "${{ matrix.python-version }}" }
+      - name: Install test deps
+        run: python -m pip install -r requirements-dev.txt
+      - name: Lint (ruff, pinned in requirements-dev.txt)
+        run: ruff check tools tests
+      - name: Format (ruff format, pinned in requirements-dev.txt, configured in pyproject.toml)
+        run: ruff format --check tools tests
+      - name: The protocol checkout at the pinned tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch "$PROTOCOL_TAG" https://github.com/loquitur-dev/loquitur-protocol.git "$RUNNER_TEMP/protocol"
+          head="$(git -C "$RUNNER_TEMP/protocol" rev-parse HEAD)"
+          if [ "$head" != "$PROTOCOL_COMMIT" ]; then
+            echo "::error::the protocol tag $PROTOCOL_TAG is at $head, not $PROTOCOL_COMMIT"
+            exit 1
+          fi
+      - name: Checks of the releases, the indexes, the lock and the examples
+        run: python tools/profilecheck.py --protocol "$RUNNER_TEMP/protocol"
+      - name: The releases of the base are unchanged
+        # The lock is a file of the tree, so it cannot vouch for itself: a change that rewrites a released file, its
+        # digests and the lock passes the step above. A pull request is compared with its base; a push, a tag and a
+        # call from release.yml with the last release tag before HEAD, when there is one.
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [ -n "$BASE_SHA" ]; then
+            base="$BASE_SHA"
+          elif base="$(git describe --tags --abbrev=0 --match 'v[0-9]*.[0-9]*.[0-9]*' HEAD^ 2>/dev/null)"; then
+            :
+          else
+            echo "no earlier release tag, so there is no base to compare with"
+            exit 0
+          fi
+          python tools/profilecheck.py --no-examples --base "$base"
+      - name: Adversarial and fuzz tests
+        env:
+          LOQUITUR_PROTOCOL: ${{ runner.temp }}/protocol
+        run: python -m pytest -q -rs tests
+
+  publication:
+    # tools/scan_publication.py over the tracked files and over the history the event adds: key and salt
+    # material, local paths, personal addresses, internal notes and work items, overstating words, work
+    # files, and the commit rules (one sign-off by the author, no merge commit, no co-author trailer). This
+    # repository is published as a copy of one commit, never with its private history; on that copy the
+    # first push, which creates main, and every tag scan every commit reachable from HEAD, so the history
+    # scan is the gate of the release copy.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Publication scanner over the tree and the history
+        # A pull request: the commits it adds, BASE..HEAD, not the merge commit GitHub builds to test it. A push to
+        # main: the commits the push adds, BEFORE..AFTER; the commits before it were scanned by the push that added
+        # them. A push that creates main (BEFORE is all zeros), or one whose BEFORE is not in the clone, as after
+        # a force push: every commit reachable from HEAD. Other branches are not scanned on a push, so a commit they
+        # also hold has not been checked and is not left out. A tag, a call from release.yml (its event is the tag
+        # push) and a manual run of release.yml: every commit reachable from HEAD, so on the one-commit release copy
+        # the whole history is the publication gate. A merge commit or a squash merge on main fails here, with a
+        # message that says pull requests are merged with "Rebase and merge" only.
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.event.after }}
+        run: |
+          set -euo pipefail
+          zero="0000000000000000000000000000000000000000"
+          pushed=no
+          if [ "$EVENT" = "push" ] && [ "$REF_TYPE" = "branch" ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "$zero" ]; then
+            if git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+              pushed=yes
+            else
+              echo "the commit before the push, $BEFORE_SHA, is not in the clone"
+            fi
+          fi
+          if [ -n "$BASE_SHA" ]; then
+            echo "pull request: the commits $BASE_SHA..$HEAD_SHA"
+            python tools/scan_publication.py --range "$BASE_SHA..$HEAD_SHA"
+          elif [ "$pushed" = yes ]; then
+            echo "push: the commits $BEFORE_SHA..$AFTER_SHA"
+            python tools/scan_publication.py --range "$BEFORE_SHA..$AFTER_SHA"
+          else
+            echo "$EVENT of $REF_TYPE: every commit reachable from HEAD"
+            python tools/scan_publication.py --history
+          fi
+
+  dependency-advisories:
+    # The tools use the standard library only, so the dependencies are those of the tests and the linter,
+    # requirements-dev.txt, checked against the published advisories with pip_audit, a free tool that reads the PyPI
+    # and OSV advisory databases; no account or paid service is involved. Pinned, as the linter is, so that the gate
+    # changes only with a commit. A known advisory fails the job; an advisory published after a run is found by the
+    # next run, since nothing here runs on a schedule.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.14"
+      - name: Install pip_audit (pinned)
+        run: python -m pip install pip_audit==2.10.1
+      - name: No known advisory in the dependencies
+        run: python -m pip_audit --strict --progress-spinner off -r requirements-dev.txt
+
+  reuse:
+    # Every file carries its copyright and license, through REUSE.toml: `reuse lint` fails on a file that has neither,
+    # on a license used and not in LICENSES/, and on one there and unused. The tool is pinned, as the linter is, so
+    # that the gate changes only with a commit.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.14"
+      - name: Install reuse (pinned)
+        run: python -m pip install reuse==5.0.2
+      - name: Every file has its copyright and license (REUSE 3.3)
+        run: reuse lint

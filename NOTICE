@@ -1,0 +1,24 @@
+loquitur-profiles
+Copyright 2026 Andrea Venè
+
+The evidence models, that is the files profiles/*/*/evidence-model.md, and the Markdown documents under
+docs/design/, are licensed under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
+See the LICENSE-docs file for the full license text. The code blocks and examples inside those documents
+are also available under MIT OR Apache-2.0, at your option.
+
+The files under tests/vectors/json-canonicalization/ are third-party material: the input/, output/ and outhex/
+test data of the json-canonicalization project by Anders Rundgren
+(https://github.com/cyberphone/json-canonicalization), directory testdata/ at commit
+dc406ceaf94b5fa554fcabb92c091089c2357e83, kept unmodified (tests/vectors/README.md lists each file with its
+SHA-256, which tests/test_jcs_vectors.py checks). Copyright 2018 Anders Rundgren. That project distributes them
+under the Apache License, Version 2.0, whose text is in the LICENSE-APACHE file. They are licensed under the Apache
+License, Version 2.0 only; the MIT license option does not apply to them. They are test data: the release archive
+carries them because it holds every tracked file.
+
+Every other file of this repository, among them the policy packs, the release descriptors, the indexes, the
+synthetic examples, the tools, the tests and the other Markdown documents, is licensed under either of
+
+  * the Apache License, Version 2.0 (LICENSE-APACHE), or
+  * the MIT license (LICENSE-MIT),
+
+at your option. Its SPDX license expression is MIT OR Apache-2.0.

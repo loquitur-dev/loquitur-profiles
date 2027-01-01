@@ -1,0 +1,16 @@
+{
+  "schema_version": "loquitur.profile_index.v1",
+  "profile_id": "loquitur.profile.fund_nav",
+  "policy_id": "loquitur.policy.fund_nav",
+  "note": "Released as a reference preview while the protocol is in preview Alpha. 1.0.0-preview.3 is a preview label: the rules are not validated.",
+  "publication": "Not published: kept in a local repository.",
+  "releases": [
+    {
+      "version": "1.0.0-preview.3",
+      "policy_pack_sha256": "sha256:a379c92ce507ad7fd428b61b477c28db893ee20b1c1d24af3978f25c984f7afc",
+      "evidence_model_sha256": "sha256:8b70b4e560aa1dfe766372811403a06ed8542f38748b7927eda8d740736ed6be",
+      "status": "current",
+      "supersedes": null
+    }
+  ]
+}

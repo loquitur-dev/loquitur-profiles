@@ -1,0 +1,338 @@
+{
+  "vector_format": "loquitur.profile_rule_vector.v1",
+  "id": "claim_conflict.just_outside",
+  "kind": "claim_conflict",
+  "category": "just_outside",
+  "description": "The lender says the debt is charged on the property; the extract notes no charge.",
+  "profile": {
+    "policy_id": "loquitur.policy.property",
+    "version": "1.0.0-preview.2",
+    "policy_pack_sha256": "sha256:5ac52265a05cb2d6122231e6f46925b074d8c6b03cd68fdef441c57072188bed"
+  },
+  "members": [
+    "canonical_input.json",
+    "documents/debt_statement.pdf",
+    "documents/rent_roll.pdf",
+    "documents/title_extract.pdf",
+    "documents/valuation_report.pdf"
+  ],
+  "canonical_input": {
+    "schema_version": "loquitur.property.input.v2",
+    "workflow": "property_pre_listing",
+    "evaluation_clock": "2026-10-12T09:00:00Z",
+    "parameter_set": "quarterly_reporting",
+    "subject": {
+      "scheme": "issuer_property_ref",
+      "id": "example-property-p"
+    },
+    "claims": {
+      "property_ref": {
+        "value": "example-property-p",
+        "support": [
+          {
+            "document": "documents/title_extract.pdf",
+            "locator": "p.1, header",
+            "found": "example-property-p"
+          },
+          {
+            "document": "documents/valuation_report.pdf",
+            "locator": "p.2, s.1",
+            "found": "example-property-p"
+          }
+        ]
+      },
+      "property_use_class": {
+        "value": "commercial",
+        "support": [
+          {
+            "document": "documents/valuation_report.pdf",
+            "locator": "p.2, s.1",
+            "found": "commercial"
+          }
+        ]
+      },
+      "area_sqm": {
+        "value": "1200.50",
+        "support": [
+          {
+            "document": "documents/valuation_report.pdf",
+            "locator": "p.2, s.1",
+            "found": "1200.50"
+          },
+          {
+            "document": "documents/title_extract.pdf",
+            "locator": "p.1, header",
+            "found": "1200.50"
+          }
+        ]
+      },
+      "valuation_date": {
+        "value": "2026-09-30",
+        "support": [
+          {
+            "document": "documents/valuation_report.pdf",
+            "locator": "p.2, s.1",
+            "found": "2026-09-30"
+          }
+        ]
+      },
+      "report_date": {
+        "value": "2026-10-05",
+        "support": [
+          {
+            "document": "documents/valuation_report.pdf",
+            "locator": "p.2, s.1",
+            "found": "2026-10-05"
+          }
+        ]
+      },
+      "basis_of_value": {
+        "value": "market_value",
+        "support": [
+          {
+            "document": "documents/valuation_report.pdf",
+            "locator": "p.2, s.1",
+            "found": "market_value"
+          }
+        ]
+      },
+      "special_assumptions_noted": {
+        "value": "no",
+        "support": [
+          {
+            "document": "documents/valuation_report.pdf",
+            "locator": "p.2, s.1",
+            "found": "no"
+          }
+        ]
+      },
+      "material_uncertainty_noted": {
+        "value": "no",
+        "support": [
+          {
+            "document": "documents/valuation_report.pdf",
+            "locator": "p.2, s.1",
+            "found": "no"
+          }
+        ]
+      },
+      "reporting_currency": {
+        "value": "EUR",
+        "support": [
+          {
+            "document": "documents/valuation_report.pdf",
+            "locator": "p.2, s.1",
+            "found": "EUR"
+          }
+        ]
+      },
+      "appraised_value": {
+        "value": "1000000.00",
+        "support": [
+          {
+            "document": "documents/valuation_report.pdf",
+            "locator": "p.2, s.1",
+            "found": "1000000.00"
+          }
+        ]
+      },
+      "valuation_method_basis": {
+        "value": "income",
+        "support": [
+          {
+            "document": "documents/valuation_report.pdf",
+            "locator": "p.2, s.1",
+            "found": "income"
+          }
+        ]
+      },
+      "valuer_class": {
+        "value": "external_valuer",
+        "support": [
+          {
+            "document": "documents/valuation_report.pdf",
+            "locator": "p.2, s.1",
+            "found": "external_valuer"
+          }
+        ]
+      },
+      "encumbrances_noted": {
+        "value": "no",
+        "support": [
+          {
+            "document": "documents/title_extract.pdf",
+            "locator": "p.1, header",
+            "found": "no"
+          }
+        ]
+      },
+      "reporting_date": {
+        "value": "2026-09-20",
+        "support": [
+          {
+            "document": "documents/rent_roll.pdf",
+            "locator": "p.1, totals",
+            "found": "2026-09-20"
+          }
+        ]
+      },
+      "occupancy_basis": {
+        "value": "area",
+        "support": [
+          {
+            "document": "documents/rent_roll.pdf",
+            "locator": "p.1, totals",
+            "found": "area"
+          }
+        ]
+      },
+      "occupancy_bps": {
+        "value": "7500",
+        "support": [
+          {
+            "document": "documents/rent_roll.pdf",
+            "locator": "p.1, totals",
+            "found": "7500"
+          }
+        ]
+      },
+      "rent_roll_area_unit": {
+        "value": "sqm",
+        "support": [
+          {
+            "document": "documents/rent_roll.pdf",
+            "locator": "p.1, totals",
+            "found": "sqm"
+          }
+        ]
+      },
+      "lettable_area": {
+        "value": "1000.00",
+        "support": [
+          {
+            "document": "documents/rent_roll.pdf",
+            "locator": "p.1, totals",
+            "found": "1000.00"
+          }
+        ]
+      },
+      "let_area": {
+        "value": "750.00",
+        "support": [
+          {
+            "document": "documents/rent_roll.pdf",
+            "locator": "p.1, totals",
+            "found": "750.00"
+          }
+        ]
+      },
+      "debt_present": {
+        "value": "yes",
+        "support": []
+      },
+      "outstanding_debt": {
+        "value": "650000.00",
+        "support": [
+          {
+            "document": "documents/debt_statement.pdf",
+            "locator": "p.1, balance",
+            "found": "650000.00"
+          }
+        ]
+      },
+      "debt_currency": {
+        "value": "EUR",
+        "support": [
+          {
+            "document": "documents/debt_statement.pdf",
+            "locator": "p.1, balance",
+            "found": "EUR"
+          }
+        ]
+      },
+      "debt_as_of": {
+        "value": "2026-09-30",
+        "support": [
+          {
+            "document": "documents/debt_statement.pdf",
+            "locator": "p.1, balance",
+            "found": "2026-09-30"
+          }
+        ]
+      },
+      "ltv_bps": {
+        "value": "6500",
+        "support": [
+          {
+            "document": "documents/debt_statement.pdf",
+            "locator": "p.1, balance",
+            "found": "6500"
+          }
+        ]
+      },
+      "ltv_basis": {
+        "value": "gross_secured",
+        "support": [
+          {
+            "document": "documents/debt_statement.pdf",
+            "locator": "p.1, balance",
+            "found": "gross_secured"
+          }
+        ]
+      },
+      "debt_secured_on_property": {
+        "value": "yes",
+        "support": [
+          {
+            "document": "documents/debt_statement.pdf",
+            "locator": "p.1, balance",
+            "found": "yes"
+          }
+        ]
+      }
+    },
+    "documents": {
+      "documents/valuation_report.pdf": {
+        "class": "valuation_report",
+        "as_of": "2026-09-30"
+      },
+      "documents/title_extract.pdf": {
+        "class": "title_extract",
+        "as_of": "2026-09-15"
+      },
+      "documents/rent_roll.pdf": {
+        "class": "rent_roll",
+        "as_of": "2026-09-20"
+      },
+      "documents/debt_statement.pdf": {
+        "class": "debt_statement",
+        "as_of": "2026-09-30"
+      }
+    },
+    "predecessor": null
+  },
+  "expected": {
+    "refusal": null,
+    "rules": [
+      {
+        "rule_id": "PR-015",
+        "result": "review",
+        "codes": [
+          "CONFLICTING_EVIDENCE_DETECTED"
+        ]
+      }
+    ],
+    "rules_exhaustive": false,
+    "claim_levels": {
+      "debt_secured_on_property": "located",
+      "encumbrances_noted": "located"
+    },
+    "codes": [
+      "CONFLICTING_EVIDENCE_DETECTED",
+      "FRESHNESS_OK",
+      "REQUIRED_CLAIMS_PRESENT",
+      "REQUIRED_EVIDENCE_PRESENT"
+    ],
+    "status": "review"
+  }
+}

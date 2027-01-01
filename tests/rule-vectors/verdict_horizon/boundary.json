@@ -1,0 +1,19 @@
+{
+  "vector_format": "loquitur.verdict_horizon_vector.v1",
+  "id": "verdict_horizon.boundary",
+  "kind": "verdict_horizon",
+  "category": "boundary",
+  "description": "The last second of the day the verdict becomes stale is still current.",
+  "input": {
+    "issued_at": "2026-01-31T10:00:00Z",
+    "effective_at": "2026-01-31T00:00:00Z",
+    "horizon_days": 92,
+    "clock": "2026-05-03T23:59:59Z"
+  },
+  "expected": {
+    "refusal": null,
+    "base": "2026-01-31",
+    "stale_on": "2026-05-03",
+    "state": "current"
+  }
+}

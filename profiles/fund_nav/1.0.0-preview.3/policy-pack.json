@@ -1,0 +1,1322 @@
+{
+  "schema_version": "loquitur.policy_pack.v2",
+  "profile_id": "loquitur.profile.fund_nav",
+  "policy_id": "loquitur.policy.fund_nav",
+  "version": "1.0.0-preview.3",
+  "asset_type": "fund_nav",
+  "workflows": [
+    "fund_nav_initial",
+    "fund_nav_update"
+  ],
+  "preview_notice": "Released as a reference preview while the protocol is in preview Alpha. 1.0.0-preview.3 is a preview label: the rules are not validated.",
+  "parameters_notice": "Every number in this pack states its basis. A number marked example_without_source is an example parameter: it is not an industry standard and not advice.",
+  "reason_code_vocabulary_version": "loquitur.reason_codes.v1",
+  "reason_code_catalog_version": "2.0.0",
+  "evidence_model_sha256": "sha256:8b70b4e560aa1dfe766372811403a06ed8542f38748b7927eda8d740736ed6be",
+  "input_contract": {
+    "input_schema_version": "loquitur.fund_nav.input.v2",
+    "input_schema_sha256": "sha256:3420e4588a829315ee9aaf27324a81f26f9620199d579dc90eb72e8ce10b13c4",
+    "subject_schemes": [
+      "isin",
+      "issuer_class_ref"
+    ],
+    "members": [
+      "schema_version",
+      "workflow",
+      "evaluation_clock",
+      "parameter_set",
+      "subject",
+      "claims",
+      "documents",
+      "predecessor"
+    ],
+    "predecessor_members": [
+      "bundle_id",
+      "snapshot_seq",
+      "valuation_date",
+      "parameter_set",
+      "manifest_sha256",
+      "claims"
+    ],
+    "support_entry_members": [
+      "document",
+      "locator",
+      "found"
+    ],
+    "number_format": "decimal_string",
+    "snapshot_seq": "predecessor.snapshot_seq + 1, or 1 when predecessor is null",
+    "limits": {
+      "documents": 256,
+      "support_entries": 16,
+      "predecessor_claims": 64,
+      "text_length": 512,
+      "as_of_length": 32,
+      "document_name_length": 255,
+      "subject_id_length": 256
+    },
+    "cadastral_jurisdictions": null
+  },
+  "sources": [
+    {
+      "id": "cssf_24_856_point35",
+      "title": "CSSF Circular 24/856",
+      "locator": "Point 35, Tables 1 to 3",
+      "url": "https://cssf.lu/wp-content/uploads/CSSF24_856eng.pdf",
+      "nature": "authority_guidance",
+      "jurisdiction": "LU",
+      "consulted": "2026-11-19",
+      "confirmed": true
+    }
+  ],
+  "parameters": {
+    "nav_dated_document_fresh_days": {
+      "unit": "days",
+      "keyed_by": "nav_frequency",
+      "meaning": "age of a document dated at the valuation date up to which it is fresh"
+    },
+    "nav_dated_document_stale_days": {
+      "unit": "days",
+      "keyed_by": "nav_frequency",
+      "meaning": "age of a document dated at the valuation date above which it is stale"
+    },
+    "fund_valuation_policy_fresh_days": {
+      "unit": "days",
+      "keyed_by": null,
+      "meaning": "age of the valuation policy up to which it is fresh"
+    },
+    "fund_valuation_policy_stale_days": {
+      "unit": "days",
+      "keyed_by": null,
+      "meaning": "age of the valuation policy above which it is stale"
+    },
+    "audited_financial_statements_fresh_days": {
+      "unit": "days",
+      "keyed_by": null,
+      "meaning": "age of the audited statements up to which they are fresh"
+    },
+    "audited_financial_statements_stale_days": {
+      "unit": "days",
+      "keyed_by": null,
+      "meaning": "age of the audited statements above which they are stale"
+    },
+    "independent_valuation_report_fresh_days": {
+      "unit": "days",
+      "keyed_by": null,
+      "meaning": "age of the independent valuation report up to which it is fresh"
+    },
+    "independent_valuation_report_stale_days": {
+      "unit": "days",
+      "keyed_by": null,
+      "meaning": "age of the independent valuation report above which it is stale"
+    },
+    "nav_move_bps": {
+      "unit": "bps",
+      "keyed_by": null,
+      "meaning": "move of the NAV per unit, in basis points of the predecessor value, that is a material change"
+    },
+    "units_move_bps": {
+      "unit": "bps",
+      "keyed_by": null,
+      "meaning": "move of the units outstanding, in basis points of the predecessor value, that is a material change"
+    },
+    "gap_after_days": {
+      "unit": "days",
+      "keyed_by": "nav_frequency",
+      "meaning": "distance between valuation dates above which the lineage is a gap"
+    },
+    "verdict_horizon_days": {
+      "unit": "days",
+      "keyed_by": "nav_frequency",
+      "meaning": "days after the base date of an entry up to which its verdict is current"
+    }
+  },
+  "parameter_sets": [
+    {
+      "id": "money_market",
+      "title": "Money market funds",
+      "values": {
+        "nav_dated_document_fresh_days": {
+          "by_key": {
+            "daily": {
+              "value": 5,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "weekly": {
+              "value": 10,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "monthly": {
+              "value": 45,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "quarterly": {
+              "value": 105,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            }
+          }
+        },
+        "nav_dated_document_stale_days": {
+          "by_key": {
+            "daily": {
+              "value": 10,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "weekly": {
+              "value": 21,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "monthly": {
+              "value": 75,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "quarterly": {
+              "value": 150,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            }
+          }
+        },
+        "fund_valuation_policy_fresh_days": {
+          "value": 400,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "fund_valuation_policy_stale_days": {
+          "value": 550,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "audited_financial_statements_fresh_days": {
+          "value": 460,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "audited_financial_statements_stale_days": {
+          "value": 640,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "independent_valuation_report_fresh_days": {
+          "value": 135,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "independent_valuation_report_stale_days": {
+          "value": 210,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "nav_move_bps": {
+          "value": 20,
+          "basis": {
+            "kind": "analogy",
+            "sources": [
+              "cssf_24_856_point35"
+            ],
+            "note": "The circular sets thresholds of NAV calculation error by category of fund; the number is used here as a threshold of change of the NAV per unit between two valuation dates."
+          }
+        },
+        "units_move_bps": {
+          "value": 2000,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "gap_after_days": {
+          "by_key": {
+            "daily": {
+              "value": 7,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "weekly": {
+              "value": 14,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "monthly": {
+              "value": 45,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "quarterly": {
+              "value": 135,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            }
+          }
+        },
+        "verdict_horizon_days": {
+          "by_key": {
+            "daily": {
+              "value": 7,
+              "basis": {
+                "kind": "derived",
+                "from_parameters": [
+                  "gap_after_days"
+                ],
+                "rule": "Equal to gap_after_days of the same frequency: a verdict is stale when its successor would already be a gap."
+              }
+            },
+            "weekly": {
+              "value": 14,
+              "basis": {
+                "kind": "derived",
+                "from_parameters": [
+                  "gap_after_days"
+                ],
+                "rule": "Equal to gap_after_days of the same frequency: a verdict is stale when its successor would already be a gap."
+              }
+            },
+            "monthly": {
+              "value": 45,
+              "basis": {
+                "kind": "derived",
+                "from_parameters": [
+                  "gap_after_days"
+                ],
+                "rule": "Equal to gap_after_days of the same frequency: a verdict is stale when its successor would already be a gap."
+              }
+            },
+            "quarterly": {
+              "value": 135,
+              "basis": {
+                "kind": "derived",
+                "from_parameters": [
+                  "gap_after_days"
+                ],
+                "rule": "Equal to gap_after_days of the same frequency: a verdict is stale when its successor would already be a gap."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bond_mixed",
+      "title": "Bond and mixed funds",
+      "values": {
+        "nav_dated_document_fresh_days": {
+          "by_key": {
+            "daily": {
+              "value": 5,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "weekly": {
+              "value": 10,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "monthly": {
+              "value": 45,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "quarterly": {
+              "value": 105,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            }
+          }
+        },
+        "nav_dated_document_stale_days": {
+          "by_key": {
+            "daily": {
+              "value": 10,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "weekly": {
+              "value": 21,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "monthly": {
+              "value": 75,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "quarterly": {
+              "value": 150,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            }
+          }
+        },
+        "fund_valuation_policy_fresh_days": {
+          "value": 400,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "fund_valuation_policy_stale_days": {
+          "value": 550,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "audited_financial_statements_fresh_days": {
+          "value": 460,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "audited_financial_statements_stale_days": {
+          "value": 640,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "independent_valuation_report_fresh_days": {
+          "value": 135,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "independent_valuation_report_stale_days": {
+          "value": 210,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "nav_move_bps": {
+          "value": 50,
+          "basis": {
+            "kind": "analogy",
+            "sources": [
+              "cssf_24_856_point35"
+            ],
+            "note": "The circular sets thresholds of NAV calculation error by category of fund; the number is used here as a threshold of change of the NAV per unit between two valuation dates."
+          }
+        },
+        "units_move_bps": {
+          "value": 2000,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "gap_after_days": {
+          "by_key": {
+            "daily": {
+              "value": 7,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "weekly": {
+              "value": 14,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "monthly": {
+              "value": 45,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "quarterly": {
+              "value": 135,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            }
+          }
+        },
+        "verdict_horizon_days": {
+          "by_key": {
+            "daily": {
+              "value": 7,
+              "basis": {
+                "kind": "derived",
+                "from_parameters": [
+                  "gap_after_days"
+                ],
+                "rule": "Equal to gap_after_days of the same frequency: a verdict is stale when its successor would already be a gap."
+              }
+            },
+            "weekly": {
+              "value": 14,
+              "basis": {
+                "kind": "derived",
+                "from_parameters": [
+                  "gap_after_days"
+                ],
+                "rule": "Equal to gap_after_days of the same frequency: a verdict is stale when its successor would already be a gap."
+              }
+            },
+            "monthly": {
+              "value": 45,
+              "basis": {
+                "kind": "derived",
+                "from_parameters": [
+                  "gap_after_days"
+                ],
+                "rule": "Equal to gap_after_days of the same frequency: a verdict is stale when its successor would already be a gap."
+              }
+            },
+            "quarterly": {
+              "value": 135,
+              "basis": {
+                "kind": "derived",
+                "from_parameters": [
+                  "gap_after_days"
+                ],
+                "rule": "Equal to gap_after_days of the same frequency: a verdict is stale when its successor would already be a gap."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "equity_other",
+      "title": "Equity funds and funds of other eligible assets",
+      "values": {
+        "nav_dated_document_fresh_days": {
+          "by_key": {
+            "daily": {
+              "value": 5,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "weekly": {
+              "value": 10,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "monthly": {
+              "value": 45,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "quarterly": {
+              "value": 105,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            }
+          }
+        },
+        "nav_dated_document_stale_days": {
+          "by_key": {
+            "daily": {
+              "value": 10,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "weekly": {
+              "value": 21,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "monthly": {
+              "value": 75,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "quarterly": {
+              "value": 150,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            }
+          }
+        },
+        "fund_valuation_policy_fresh_days": {
+          "value": 400,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "fund_valuation_policy_stale_days": {
+          "value": 550,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "audited_financial_statements_fresh_days": {
+          "value": 460,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "audited_financial_statements_stale_days": {
+          "value": 640,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "independent_valuation_report_fresh_days": {
+          "value": 135,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "independent_valuation_report_stale_days": {
+          "value": 210,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "nav_move_bps": {
+          "value": 100,
+          "basis": {
+            "kind": "analogy",
+            "sources": [
+              "cssf_24_856_point35"
+            ],
+            "note": "The circular sets thresholds of NAV calculation error by category of fund; the number is used here as a threshold of change of the NAV per unit between two valuation dates."
+          }
+        },
+        "units_move_bps": {
+          "value": 2000,
+          "basis": {
+            "kind": "example_without_source"
+          }
+        },
+        "gap_after_days": {
+          "by_key": {
+            "daily": {
+              "value": 7,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "weekly": {
+              "value": 14,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "monthly": {
+              "value": 45,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            },
+            "quarterly": {
+              "value": 135,
+              "basis": {
+                "kind": "example_without_source"
+              }
+            }
+          }
+        },
+        "verdict_horizon_days": {
+          "by_key": {
+            "daily": {
+              "value": 7,
+              "basis": {
+                "kind": "derived",
+                "from_parameters": [
+                  "gap_after_days"
+                ],
+                "rule": "Equal to gap_after_days of the same frequency: a verdict is stale when its successor would already be a gap."
+              }
+            },
+            "weekly": {
+              "value": 14,
+              "basis": {
+                "kind": "derived",
+                "from_parameters": [
+                  "gap_after_days"
+                ],
+                "rule": "Equal to gap_after_days of the same frequency: a verdict is stale when its successor would already be a gap."
+              }
+            },
+            "monthly": {
+              "value": 45,
+              "basis": {
+                "kind": "derived",
+                "from_parameters": [
+                  "gap_after_days"
+                ],
+                "rule": "Equal to gap_after_days of the same frequency: a verdict is stale when its successor would already be a gap."
+              }
+            },
+            "quarterly": {
+              "value": 135,
+              "basis": {
+                "kind": "derived",
+                "from_parameters": [
+                  "gap_after_days"
+                ],
+                "rule": "Equal to gap_after_days of the same frequency: a verdict is stale when its successor would already be a gap."
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "verdict_horizon": {
+    "parameter": "verdict_horizon_days"
+  },
+  "claims": [
+    {
+      "id": "share_class_id",
+      "value_type": "string",
+      "key": true,
+      "supported_by": [
+        "administrator_nav_statement"
+      ],
+      "mark_field": false
+    },
+    {
+      "id": "valuation_date",
+      "value_type": "date",
+      "key": true,
+      "supported_by": [
+        "administrator_nav_statement"
+      ],
+      "mark_field": true
+    },
+    {
+      "id": "reporting_currency",
+      "value_type": "currency",
+      "key": true,
+      "supported_by": [
+        "administrator_nav_statement"
+      ],
+      "mark_field": true
+    },
+    {
+      "id": "nav_frequency",
+      "value_type": "enum",
+      "key": true,
+      "supported_by": [
+        "fund_valuation_policy"
+      ],
+      "mark_field": false,
+      "values": [
+        "daily",
+        "weekly",
+        "monthly",
+        "quarterly"
+      ]
+    },
+    {
+      "id": "nav_per_unit",
+      "value_type": "decimal",
+      "key": true,
+      "supported_by": [
+        "administrator_nav_statement"
+      ],
+      "mark_field": true
+    },
+    {
+      "id": "units_outstanding",
+      "value_type": "decimal",
+      "key": true,
+      "supported_by": [
+        "administrator_nav_statement",
+        "unit_register_extract"
+      ],
+      "mark_field": false,
+      "nonnegative": true
+    },
+    {
+      "id": "net_assets_total",
+      "value_type": "decimal",
+      "key": true,
+      "supported_by": [
+        "administrator_nav_statement"
+      ],
+      "mark_field": false
+    },
+    {
+      "id": "net_assets_scope",
+      "value_type": "enum",
+      "key": true,
+      "supported_by": [
+        "administrator_nav_statement"
+      ],
+      "mark_field": false,
+      "values": [
+        "share_class",
+        "fund"
+      ]
+    },
+    {
+      "id": "valuation_method_basis",
+      "value_type": "enum",
+      "key": true,
+      "supported_by": [
+        "fund_valuation_policy",
+        "administrator_nav_statement",
+        "independent_valuation_report"
+      ],
+      "mark_field": true,
+      "values": [
+        "administrator_calculated",
+        "mark_to_market",
+        "mark_to_model",
+        "third_party_valuation",
+        "cost_or_amortised_cost",
+        "other_disclosed"
+      ]
+    },
+    {
+      "id": "calculating_party_class",
+      "value_type": "enum",
+      "key": true,
+      "supported_by": [
+        "administrator_nav_statement"
+      ],
+      "mark_field": false,
+      "values": [
+        "administrator",
+        "manager",
+        "third_party_valuer",
+        "other_disclosed"
+      ]
+    }
+  ],
+  "support_levels": [
+    "asserted",
+    "document_supported",
+    "located",
+    "consistent"
+  ],
+  "required_support_level": "located",
+  "document_classes": [
+    {
+      "id": "administrator_nav_statement",
+      "required_in": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "recommended_in": [],
+      "date_rules": [
+        {
+          "op": "equals_claim",
+          "claim": "valuation_date"
+        }
+      ],
+      "freshness": {
+        "fresh": "nav_dated_document_fresh_days",
+        "stale": "nav_dated_document_stale_days"
+      }
+    },
+    {
+      "id": "fund_valuation_policy",
+      "required_in": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "recommended_in": [],
+      "date_rules": [
+        {
+          "op": "not_after_claim",
+          "claim": "valuation_date"
+        }
+      ],
+      "freshness": {
+        "fresh": "fund_valuation_policy_fresh_days",
+        "stale": "fund_valuation_policy_stale_days"
+      }
+    },
+    {
+      "id": "unit_register_extract",
+      "required_in": [],
+      "recommended_in": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "date_rules": [
+        {
+          "op": "equals_claim",
+          "claim": "valuation_date"
+        }
+      ],
+      "freshness": {
+        "fresh": "nav_dated_document_fresh_days",
+        "stale": "nav_dated_document_stale_days"
+      }
+    },
+    {
+      "id": "portfolio_holdings_report",
+      "required_in": [],
+      "recommended_in": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "date_rules": [
+        {
+          "op": "equals_claim",
+          "claim": "valuation_date"
+        }
+      ],
+      "freshness": {
+        "fresh": "nav_dated_document_fresh_days",
+        "stale": "nav_dated_document_stale_days"
+      }
+    },
+    {
+      "id": "audited_financial_statements",
+      "required_in": [],
+      "recommended_in": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "date_rules": [
+        {
+          "op": "not_after_claim",
+          "claim": "valuation_date"
+        }
+      ],
+      "freshness": {
+        "fresh": "audited_financial_statements_fresh_days",
+        "stale": "audited_financial_statements_stale_days"
+      }
+    },
+    {
+      "id": "independent_valuation_report",
+      "required_in": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "recommended_in": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "required_when": [
+        {
+          "claim": "valuation_method_basis",
+          "in": [
+            "mark_to_model",
+            "third_party_valuation"
+          ]
+        }
+      ],
+      "date_rules": [
+        {
+          "op": "not_after_claim",
+          "claim": "valuation_date"
+        }
+      ],
+      "freshness": {
+        "fresh": "independent_valuation_report_fresh_days",
+        "stale": "independent_valuation_report_stale_days"
+      }
+    }
+  ],
+  "inventory_exempt": [
+    "policy/policy-pack.json",
+    "coverage_summary.json",
+    "change_summary.json",
+    "lineage_summary.json",
+    "verification_summary.json",
+    "canonical_input.json",
+    "p1.json",
+    "p1.sha256",
+    "subject_ref_opening.json"
+  ],
+  "value_types": {
+    "string": {
+      "length": "limits.text_length",
+      "not_only_whitespace": true
+    },
+    "date": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "calendar_date": true
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$"
+    },
+    "decimal": {
+      "pattern": "^-?[0-9]{1,18}(\\.[0-9]{1,12})?$",
+      "pattern_nonnegative": "^[0-9]{1,18}(\\.[0-9]{1,12})?$",
+      "leading_zeros": "accepted"
+    },
+    "integer_string": {
+      "pattern": "^(0|[1-9][0-9]{0,8})$",
+      "leading_zeros": "refused",
+      "range": "claim"
+    },
+    "enum": {
+      "member_of": "values"
+    }
+  },
+  "input_refusal": {
+    "code": "input_value_type",
+    "exception_claim": "valuation_method_basis",
+    "exception_finding": "method_binding"
+  },
+  "roles": {
+    "date_claim": "valuation_date",
+    "method_claim": "valuation_method_basis",
+    "frequency_claim": "nav_frequency",
+    "lineage_date_claims": [
+      "valuation_date"
+    ]
+  },
+  "reconciliation": {
+    "rule": "FN-007",
+    "applies_when": {
+      "claim": "net_assets_scope",
+      "equals": "share_class"
+    },
+    "price_claim": "nav_per_unit",
+    "quantity_claim": "units_outstanding",
+    "total_claim": "net_assets_total"
+  },
+  "predecessor_workflows": [
+    "fund_nav_update"
+  ],
+  "class_precedence": "required_over_recommended",
+  "freshness_rules": {
+    "ok_requires_banded_document": true,
+    "missing_band_key": "no_band"
+  },
+  "agreement": {
+    "decimal": "half_unit_in_last_place_of_coarser",
+    "other": "equal",
+    "applies_to": [
+      "source_conflicts",
+      "material_change",
+      "fields_changed"
+    ]
+  },
+  "material_change": {
+    "moves": [
+      {
+        "claim": "nav_per_unit",
+        "parameter": "nav_move_bps",
+        "measure": "bps_of_predecessor"
+      },
+      {
+        "claim": "units_outstanding",
+        "parameter": "units_move_bps",
+        "measure": "bps_of_predecessor"
+      }
+    ],
+    "structural": [
+      "calculating_party_class",
+      "valuation_method_basis",
+      "reporting_currency",
+      "nav_frequency"
+    ]
+  },
+  "method_bound_by": [
+    "fund_valuation_policy",
+    "administrator_nav_statement",
+    "independent_valuation_report"
+  ],
+  "identity_claim": "share_class_id",
+  "mark_claim": "nav_per_unit",
+  "rules": [
+    {
+      "id": "FN-001",
+      "name": "required_claims",
+      "kind": "required_claims",
+      "workflows": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "description": "Every required claim has a value; a later workflow has a predecessor block.",
+      "cites": {
+        "ok": [
+          "REQUIRED_CLAIMS_PRESENT"
+        ],
+        "missing": [
+          "MISSING_REQUIRED_INPUTS"
+        ],
+        "mark_field_missing": [
+          "MISSING_REQUIRED_INPUTS",
+          "MISSING_MARK_FIELDS"
+        ]
+      }
+    },
+    {
+      "id": "FN-002",
+      "name": "valuation_date_coherence",
+      "kind": "date_coherence",
+      "workflows": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "description": "The date claims listed and every document as-of date are not after the evaluation clock.",
+      "date_claims": [
+        "valuation_date"
+      ],
+      "cites": {
+        "violated": [
+          "NEEDS_REVIEW"
+        ]
+      }
+    },
+    {
+      "id": "FN-003",
+      "name": "required_evidence",
+      "kind": "required_evidence",
+      "workflows": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "description": "Every effective required document class has at least one document.",
+      "cites": {
+        "ok": [
+          "REQUIRED_EVIDENCE_PRESENT"
+        ],
+        "missing": [
+          "NEEDS_REVIEW"
+        ]
+      }
+    },
+    {
+      "id": "FN-004",
+      "name": "support_level",
+      "kind": "support_level",
+      "workflows": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "description": "Every required key claim with a value reaches at least the located level.",
+      "cites": {
+        "below_located": [
+          "UNSUPPORTED_KEY_CLAIM"
+        ]
+      }
+    },
+    {
+      "id": "FN-005",
+      "name": "method_binding",
+      "kind": "method_binding",
+      "workflows": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "description": "The valuation method is a listed method and is located in a document of an allowed class.",
+      "cites": {
+        "unbound": [
+          "METHOD_BINDING_MISSING"
+        ]
+      }
+    },
+    {
+      "id": "FN-006",
+      "name": "source_conflicts",
+      "kind": "source_conflicts",
+      "workflows": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "description": "Sources of one claim in different documents agree.",
+      "cites": {
+        "conflict": [
+          "CONFLICTING_EVIDENCE_DETECTED"
+        ]
+      }
+    },
+    {
+      "id": "FN-007",
+      "name": "reconciliation",
+      "kind": "reconciliation",
+      "workflows": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "description": "When net assets are those of the share class, they equal NAV per unit times units outstanding within the rounding of the stated decimals.",
+      "cites": {
+        "mismatch": [
+          "NEEDS_REVIEW"
+        ]
+      }
+    },
+    {
+      "id": "FN-008",
+      "name": "freshness",
+      "kind": "freshness",
+      "workflows": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "description": "Each classified document is inside the fresh band of its class in the selected parameter set.",
+      "cites": {
+        "ok": [
+          "FRESHNESS_OK"
+        ],
+        "warning_band": [
+          "FRESHNESS_WARNING"
+        ],
+        "stale": [
+          "MARK_STALE"
+        ],
+        "stale_required_class": [
+          "MARK_STALE",
+          "NEEDS_REVIEW"
+        ],
+        "asof_unparseable": [
+          "MARK_ASOF_UNPARSEABLE"
+        ],
+        "asof_unparseable_required_class": [
+          "MARK_ASOF_UNPARSEABLE",
+          "MARK_STALE",
+          "NEEDS_REVIEW"
+        ]
+      }
+    },
+    {
+      "id": "FN-009",
+      "name": "inventory",
+      "kind": "inventory",
+      "workflows": [
+        "fund_nav_initial",
+        "fund_nav_update"
+      ],
+      "description": "Every bundle member is a classified document or an exempt name.",
+      "cites": {
+        "unclassified": [
+          "POLICY_BUNDLE_EXTRA_FILES"
+        ]
+      }
+    },
+    {
+      "id": "FN-010",
+      "name": "lineage",
+      "kind": "lineage",
+      "workflows": [
+        "fund_nav_update"
+      ],
+      "description": "The predecessor is the same share class and earlier by valuation date.",
+      "gap_parameter": "gap_after_days",
+      "cites": {
+        "restated": [
+          "NEEDS_REVIEW"
+        ],
+        "broken": [
+          "NEEDS_REVIEW"
+        ],
+        "not_evaluable": [
+          "NEEDS_REVIEW"
+        ]
+      }
+    },
+    {
+      "id": "FN-011",
+      "name": "material_change",
+      "kind": "material_change",
+      "workflows": [
+        "fund_nav_update"
+      ],
+      "description": "A tracked claim moved by at least its threshold or a structural claim differs from the predecessor.",
+      "cites": {
+        "material": [
+          "MATERIAL_CHANGE_DETECTED"
+        ],
+        "not_evaluable": [
+          "NEEDS_REVIEW"
+        ]
+      }
+    }
+  ],
+  "summaries": {
+    "coverage_status": [
+      "incomplete",
+      "blocked",
+      "ready_with_warnings",
+      "ready"
+    ],
+    "continuity_status": [
+      "first",
+      "linked",
+      "gap",
+      "restated",
+      "broken"
+    ],
+    "rule_result": [
+      "pass",
+      "warn",
+      "review",
+      "not_applicable"
+    ],
+    "key_checks": [
+      "structure",
+      "integrity"
+    ],
+    "non_normative": [
+      "order of present_document_classes, class_posture and key_metrics",
+      "wording of blockers, warnings and reason_context",
+      "presence of asset_id in the verification, change and lineage summaries"
+    ],
+    "change_summary": {
+      "mark_claim": "nav_per_unit",
+      "mark_delta_pct_decimals": 4,
+      "mark_delta_k": null,
+      "materiality_basis": [
+        "claim_type",
+        "delta_bps"
+      ],
+      "materiality_basis_points": [
+        "claim_type",
+        "delta_points"
+      ],
+      "materiality_basis_structural": [
+        "claim_type"
+      ],
+      "materiality_threshold": [
+        "metric",
+        "threshold",
+        "unit",
+        "frequency"
+      ],
+      "null_members": [
+        "verdict_previous",
+        "verdict_changed",
+        "evidence_count_delta",
+        "claims_coverage_delta",
+        "freshness_changes"
+      ],
+      "empty_when_unknown": [
+        "evidence_added",
+        "evidence_removed"
+      ],
+      "materiality_members": {
+        "present_only_when": "material_change",
+        "otherwise": null
+      }
+    }
+  }
+}

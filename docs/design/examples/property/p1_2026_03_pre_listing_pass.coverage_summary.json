@@ -1,0 +1,110 @@
+{
+  "asset_type": "property",
+  "bundle_id": "bundle_193b52ca3333e024e59eb0b1c6148ef2",
+  "class_posture": [
+    {
+      "conflicting": false,
+      "document_class": "valuation_report",
+      "present": true,
+      "recommended": false,
+      "required": true,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "title_extract",
+      "present": true,
+      "recommended": false,
+      "required": true,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "rent_roll",
+      "present": true,
+      "recommended": false,
+      "required": true,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "debt_statement",
+      "present": true,
+      "recommended": false,
+      "required": true,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "financial_analysis",
+      "present": false,
+      "recommended": true,
+      "required": false,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "compliance_certificate",
+      "present": false,
+      "recommended": true,
+      "required": false,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "insurance_schedule",
+      "present": false,
+      "recommended": true,
+      "required": false,
+      "stale": false
+    }
+  ],
+  "conflicting_document_classes": [],
+  "conflicting_source_groups": [],
+  "coverage": {
+    "recommended_pct": 0,
+    "recommended_present": 0,
+    "recommended_total": 3,
+    "required_pct": 100,
+    "required_present": 4,
+    "required_total": 4
+  },
+  "coverage_status": "ready",
+  "document_classes": [],
+  "missing_recommended_document_classes": [
+    "financial_analysis",
+    "compliance_certificate",
+    "insurance_schedule"
+  ],
+  "missing_required_document_classes": [],
+  "object_type": "coverage_summary",
+  "present_document_classes": [
+    "debt_statement",
+    "rent_roll",
+    "title_extract",
+    "valuation_report"
+  ],
+  "readiness": {
+    "blockers": [],
+    "blocking_reasons": [],
+    "publish_ready": true,
+    "status": "pass",
+    "verify_ready": true,
+    "warnings": [],
+    "warnings_detail": []
+  },
+  "recommended_document_classes": [
+    "financial_analysis",
+    "compliance_certificate",
+    "insurance_schedule"
+  ],
+  "required_document_classes": [
+    "valuation_report",
+    "title_extract",
+    "rent_roll",
+    "debt_statement"
+  ],
+  "schema_version": "v2",
+  "stale_document_classes": [],
+  "stale_documents": []
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "loquitur.profile_index.v1",
+  "profile_id": "loquitur.profile.property",
+  "policy_id": "loquitur.policy.property",
+  "note": "Released as a reference preview while the protocol is in preview Alpha. 1.0.0-preview.2 is a preview label: the rules are not validated.",
+  "publication": "Not published: kept in a local repository.",
+  "releases": [
+    {
+      "version": "1.0.0-preview.2",
+      "policy_pack_sha256": "sha256:5ac52265a05cb2d6122231e6f46925b074d8c6b03cd68fdef441c57072188bed",
+      "evidence_model_sha256": "sha256:d168b64a2cb4bee138caa667a2189a25aaf8d89ff9d0c308d33e2f1a4acf020b",
+      "status": "current",
+      "supersedes": null
+    }
+  ]
+}

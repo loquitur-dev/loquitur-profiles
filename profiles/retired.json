@@ -1,0 +1,41 @@
+{
+  "schema_version": "loquitur.profile_retired.v1",
+  "note": "Labels used for draft content that was never published. No release may have these digests. The label 1.0.0 is reserved for the release that has passed validation, which will have other bytes.",
+  "retired": [
+    {
+      "policy_id": "loquitur.policy.fund_nav",
+      "label": "1.0.0",
+      "policy_pack_sha256": "sha256:3884fb9b7f60166b3a94674dbcb85aea8a2926d01ddcd4e72baa7b1b65501d96",
+      "evidence_model_sha256": "sha256:9353a47b85e8ae6eb446ef0221a873b9b29aab689dd15925fc3ecf31e65d287e",
+      "reason": "A draft label used before the first publication. The content was never published; no receipt citing it was issued outside local demonstration runs."
+    },
+    {
+      "policy_id": "loquitur.policy.property",
+      "label": "1.0.0",
+      "policy_pack_sha256": "sha256:09c4da5e4c685ca1bc3f8b12205acd178aeabbc999269c8feefe3c24f1870c00",
+      "evidence_model_sha256": "sha256:eb49dd070ac0fd821d3d288b1670e5b3211198bb7717373ad17b4d01d3b7d5d4",
+      "reason": "A draft label used before the first publication. The content was never published; no receipt citing it was issued outside local demonstration runs."
+    },
+    {
+      "policy_id": "loquitur.policy.fund_nav",
+      "label": "1.0.0-preview.1",
+      "policy_pack_sha256": "sha256:5a110dbb53e39dfb30b3d01f078cd8ca03b06d78112ffd0eac1774c9c7204f41",
+      "evidence_model_sha256": "sha256:6bfb2f6beac7f0f6436ad5be2c8c54e1642bab6d8d78fec7d7bf175312deff4a",
+      "reason": "The first preview, kept in a local repository and never published; its rules changed before the first publication, which is 1.0.0-preview.3. No receipt citing it was issued outside local demonstration runs."
+    },
+    {
+      "policy_id": "loquitur.policy.property",
+      "label": "1.0.0-preview.1",
+      "policy_pack_sha256": "sha256:6ef99e56aaa35476a5ca3a495c635276751fca17cc3e98fa43a4c739fdce222e",
+      "evidence_model_sha256": "sha256:e7ab4075eb4d188e9be8266589adec7ba5893a8344483daeaa3860fcbe2006d9",
+      "reason": "The first preview, kept in a local repository and never published; its rules changed before the first publication, which is 1.0.0-preview.2. No receipt citing it was issued outside local demonstration runs."
+    },
+    {
+      "policy_id": "loquitur.policy.fund_nav",
+      "label": "1.0.0-preview.2",
+      "policy_pack_sha256": "sha256:84a9c619cf75cd57e2ef08cbb10415fa14b4942bfe4c783e3dc981a5bd81b20e",
+      "evidence_model_sha256": "sha256:866992f82fa5d8fc51c626131b26b1e4165d5c5d871853fe63ea5892c4120af1",
+      "reason": "The second preview of fund_nav, kept in a local repository and never published; a count of units in issue could be negative, and the rule changed before the first publication, which is 1.0.0-preview.3. No receipt citing it was issued outside local demonstration runs."
+    }
+  ]
+}

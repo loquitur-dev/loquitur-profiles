@@ -1,0 +1,276 @@
+{
+  "asset_type": "property",
+  "bundle_id": "bundle_30a45eec4da488fbef0d17fe20a67fdd",
+  "freshness_posture": {
+    "stale_document_classes": [],
+    "status": "pass",
+    "warning_document_classes": []
+  },
+  "key_checks": [
+    {
+      "check_id": "structure",
+      "status": "pass"
+    },
+    {
+      "check_id": "integrity",
+      "status": "pass"
+    }
+  ],
+  "key_metrics": [
+    {
+      "claim_type": "appraised_value",
+      "support_status": "consistent"
+    },
+    {
+      "claim_type": "debt_as_of",
+      "support_status": "consistent"
+    },
+    {
+      "claim_type": "let_area",
+      "support_status": "consistent"
+    },
+    {
+      "claim_type": "lettable_area",
+      "support_status": "consistent"
+    },
+    {
+      "claim_type": "ltv_bps",
+      "support_status": "consistent"
+    },
+    {
+      "claim_type": "occupancy_bps",
+      "support_status": "consistent"
+    },
+    {
+      "claim_type": "outstanding_debt",
+      "support_status": "consistent"
+    },
+    {
+      "claim_type": "reporting_date",
+      "support_status": "consistent"
+    },
+    {
+      "claim_type": "valuation_date",
+      "support_status": "consistent"
+    },
+    {
+      "claim_type": "area_sqm",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "basis_of_value",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "debt_currency",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "debt_secured_on_property",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "ltv_basis",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "material_uncertainty_noted",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "occupancy_basis",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "property_ref",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "property_use_class",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "rent_roll_area_unit",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "report_date",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "reporting_currency",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "special_assumptions_noted",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "valuation_method_basis",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "valuer_class",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "encumbrances_noted",
+      "support_status": "asserted"
+    }
+  ],
+  "object_type": "verification_summary",
+  "policy_checks": {
+    "evaluation_clock_iso": "2026-10-12T09:00:00Z",
+    "rules": [
+      {
+        "codes": [
+          "REQUIRED_CLAIMS_PRESENT"
+        ],
+        "name": "required_claims",
+        "result": "pass",
+        "rule_id": "PR-001"
+      },
+      {
+        "codes": [],
+        "name": "valuation_date_coherence",
+        "result": "pass",
+        "rule_id": "PR-002"
+      },
+      {
+        "codes": [
+          "NEEDS_REVIEW"
+        ],
+        "name": "required_evidence",
+        "result": "review",
+        "rule_id": "PR-003"
+      },
+      {
+        "codes": [
+          "UNSUPPORTED_KEY_CLAIM"
+        ],
+        "name": "support_level",
+        "result": "review",
+        "rule_id": "PR-004"
+      },
+      {
+        "codes": [],
+        "name": "method_binding",
+        "result": "pass",
+        "rule_id": "PR-005"
+      },
+      {
+        "codes": [],
+        "name": "source_conflicts",
+        "result": "pass",
+        "rule_id": "PR-006"
+      },
+      {
+        "codes": [
+          "FRESHNESS_OK"
+        ],
+        "name": "freshness",
+        "result": "pass",
+        "rule_id": "PR-007"
+      },
+      {
+        "codes": [],
+        "name": "inventory",
+        "result": "pass",
+        "rule_id": "PR-008"
+      },
+      {
+        "codes": [],
+        "name": "lineage",
+        "result": "pass",
+        "rule_id": "PR-009"
+      },
+      {
+        "codes": [],
+        "name": "material_change",
+        "result": "pass",
+        "rule_id": "PR-010"
+      },
+      {
+        "codes": [],
+        "name": "rent_roll_totals",
+        "result": "pass",
+        "rule_id": "PR-011"
+      },
+      {
+        "codes": [],
+        "name": "occupancy_from_rent_roll",
+        "result": "pass",
+        "rule_id": "PR-012"
+      },
+      {
+        "codes": [],
+        "name": "loan_to_value_from_debt",
+        "result": "pass",
+        "rule_id": "PR-013"
+      },
+      {
+        "codes": [],
+        "name": "no_debt_evidence_without_debt",
+        "result": "pass",
+        "rule_id": "PR-014"
+      },
+      {
+        "codes": [],
+        "name": "charged_debt_against_extract",
+        "result": "pass",
+        "rule_id": "PR-015"
+      }
+    ]
+  },
+  "policy_id": "loquitur.policy.property",
+  "policy_pack_sha256": "sha256:5ac52265a05cb2d6122231e6f46925b074d8c6b03cd68fdef441c57072188bed",
+  "policy_surface": {
+    "material_change_detected": false,
+    "parameter_set": "quarterly_reporting",
+    "parameter_set_changed": false
+  },
+  "policy_version": 1,
+  "reason_code_vocabulary_version": "loquitur.reason_codes.v1",
+  "reason_codes": [
+    "FRESHNESS_OK",
+    "INTEGRITY_OK",
+    "NEEDS_REVIEW",
+    "REQUIRED_CLAIMS_PRESENT",
+    "UNSUPPORTED_KEY_CLAIM"
+  ],
+  "reason_context": [
+    {
+      "code": "NEEDS_REVIEW",
+      "expected": "every required class present",
+      "observed": "absent from the evidence",
+      "subject": "document classes title_extract",
+      "window": "evaluation clock 2026-10-12T09:00:00Z"
+    },
+    {
+      "code": "UNSUPPORTED_KEY_CLAIM",
+      "expected": "at least the located level",
+      "observed": "not traced to a located place in an allowed document",
+      "subject": "claims encumbrances_noted",
+      "window": "evaluation clock 2026-10-12T09:00:00Z"
+    }
+  ],
+  "required_claims_status": {
+    "missing": [],
+    "missing_count": 0,
+    "required_total": 26
+  },
+  "schema_version": "v2",
+  "status": "review",
+  "supported_vs_declared_summary": {
+    "by_level": {
+      "asserted": 1,
+      "consistent": 9,
+      "document_supported": 0,
+      "located": 15
+    },
+    "conflicted_count": 0,
+    "declared_only_count": 1,
+    "supported_count": 24
+  },
+  "warnings": []
+}

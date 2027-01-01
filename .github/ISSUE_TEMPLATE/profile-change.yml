@@ -1,0 +1,52 @@
+name: Profile change
+description: Propose a change to an evidence model, a policy pack or a number of a parameter set.
+labels: ["profile-change"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A released profile never changes: a change lands as a new profile release with new digests, and the
+        earlier release stays in its index as superseded (GOVERNANCE.md, Change discipline). A change of a rule
+        comes with its rule vectors, written before the code that evaluates them.
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Profile
+      options:
+        - fund_nav
+        - property
+        - both
+        - a new profile
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: The change, in a few sentences, and the release it starts from, such as fund_nav 1.0.0-preview.3.
+    validations:
+      required: true
+  - type: textarea
+    id: basis
+    attributes:
+      label: Basis
+      description: For a number, its source (a regulation, a standard, a published practice) or the reason it is derived or taken by analogy. A number with no source stays an example parameter.
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why
+      description: The case the current rules decide wrongly or cannot decide, with a synthetic input if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: reason-codes
+    attributes:
+      label: Reason codes
+      description: The codes of the protocol's catalog the change cites. A finding no code expresses is a proposal to the protocol (docs/design/spec-gaps.md), not a new code here.
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Before you submit
+      options:
+        - label: The proposal contains no private evidence, real names or figures, keys, credentials or confidential third-party material.
+          required: true

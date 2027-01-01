@@ -1,0 +1,188 @@
+{
+  "asset_type": "fund_nav",
+  "bundle_id": "bundle_fd2b7c55577c9a2101a0dcf116b0a1d8",
+  "freshness_posture": {
+    "stale_document_classes": [
+      "administrator_nav_statement"
+    ],
+    "status": "review",
+    "warning_document_classes": []
+  },
+  "key_checks": [
+    {
+      "check_id": "structure",
+      "status": "pass"
+    },
+    {
+      "check_id": "integrity",
+      "status": "pass"
+    }
+  ],
+  "key_metrics": [
+    {
+      "claim_type": "nav_per_unit",
+      "support_status": "consistent"
+    },
+    {
+      "claim_type": "net_assets_total",
+      "support_status": "consistent"
+    },
+    {
+      "claim_type": "units_outstanding",
+      "support_status": "consistent"
+    },
+    {
+      "claim_type": "valuation_date",
+      "support_status": "consistent"
+    },
+    {
+      "claim_type": "calculating_party_class",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "nav_frequency",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "net_assets_scope",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "reporting_currency",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "share_class_id",
+      "support_status": "located"
+    },
+    {
+      "claim_type": "valuation_method_basis",
+      "support_status": "located"
+    }
+  ],
+  "object_type": "verification_summary",
+  "policy_checks": {
+    "evaluation_clock_iso": "2027-01-20T09:00:00Z",
+    "rules": [
+      {
+        "codes": [
+          "REQUIRED_CLAIMS_PRESENT"
+        ],
+        "name": "required_claims",
+        "result": "pass",
+        "rule_id": "FN-001"
+      },
+      {
+        "codes": [],
+        "name": "valuation_date_coherence",
+        "result": "pass",
+        "rule_id": "FN-002"
+      },
+      {
+        "codes": [
+          "REQUIRED_EVIDENCE_PRESENT"
+        ],
+        "name": "required_evidence",
+        "result": "pass",
+        "rule_id": "FN-003"
+      },
+      {
+        "codes": [],
+        "name": "support_level",
+        "result": "pass",
+        "rule_id": "FN-004"
+      },
+      {
+        "codes": [],
+        "name": "method_binding",
+        "result": "pass",
+        "rule_id": "FN-005"
+      },
+      {
+        "codes": [],
+        "name": "source_conflicts",
+        "result": "pass",
+        "rule_id": "FN-006"
+      },
+      {
+        "codes": [],
+        "name": "reconciliation",
+        "result": "pass",
+        "rule_id": "FN-007"
+      },
+      {
+        "codes": [
+          "MARK_STALE",
+          "NEEDS_REVIEW"
+        ],
+        "name": "freshness",
+        "result": "review",
+        "rule_id": "FN-008"
+      },
+      {
+        "codes": [],
+        "name": "inventory",
+        "result": "pass",
+        "rule_id": "FN-009"
+      },
+      {
+        "codes": [],
+        "name": "lineage",
+        "result": "pass",
+        "rule_id": "FN-010"
+      },
+      {
+        "codes": [],
+        "name": "material_change",
+        "result": "pass",
+        "rule_id": "FN-011"
+      }
+    ]
+  },
+  "policy_id": "loquitur.policy.fund_nav",
+  "policy_pack_sha256": "sha256:a379c92ce507ad7fd428b61b477c28db893ee20b1c1d24af3978f25c984f7afc",
+  "policy_surface": {
+    "material_change_detected": false,
+    "parameter_set": "equity_other",
+    "parameter_set_changed": false
+  },
+  "policy_version": 1,
+  "reason_code_vocabulary_version": "loquitur.reason_codes.v1",
+  "reason_codes": [
+    "INTEGRITY_OK",
+    "MARK_STALE",
+    "NEEDS_REVIEW",
+    "REQUIRED_CLAIMS_PRESENT",
+    "REQUIRED_EVIDENCE_PRESENT"
+  ],
+  "reason_context": [
+    {
+      "code": "NEEDS_REVIEW",
+      "expected": "within the stale band of the parameter set",
+      "observed": "older than the stale band of its class",
+      "subject": "document_class=administrator_nav_statement",
+      "window": "evaluation clock 2027-01-20T09:00:00Z"
+    }
+  ],
+  "required_claims_status": {
+    "missing": [],
+    "missing_count": 0,
+    "required_total": 10
+  },
+  "schema_version": "v2",
+  "status": "review",
+  "supported_vs_declared_summary": {
+    "by_level": {
+      "asserted": 0,
+      "consistent": 4,
+      "document_supported": 0,
+      "located": 6
+    },
+    "conflicted_count": 0,
+    "declared_only_count": 0,
+    "supported_count": 10
+  },
+  "warnings": [
+    "Stale document classes: administrator_nav_statement"
+  ]
+}

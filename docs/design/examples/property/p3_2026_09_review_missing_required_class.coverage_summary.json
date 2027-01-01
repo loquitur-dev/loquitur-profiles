@@ -1,0 +1,114 @@
+{
+  "asset_type": "property",
+  "bundle_id": "bundle_30a45eec4da488fbef0d17fe20a67fdd",
+  "class_posture": [
+    {
+      "conflicting": false,
+      "document_class": "valuation_report",
+      "present": true,
+      "recommended": false,
+      "required": true,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "title_extract",
+      "present": false,
+      "recommended": false,
+      "required": true,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "rent_roll",
+      "present": true,
+      "recommended": false,
+      "required": true,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "debt_statement",
+      "present": true,
+      "recommended": false,
+      "required": true,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "financial_analysis",
+      "present": false,
+      "recommended": true,
+      "required": false,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "compliance_certificate",
+      "present": false,
+      "recommended": true,
+      "required": false,
+      "stale": false
+    },
+    {
+      "conflicting": false,
+      "document_class": "insurance_schedule",
+      "present": false,
+      "recommended": true,
+      "required": false,
+      "stale": false
+    }
+  ],
+  "conflicting_document_classes": [],
+  "conflicting_source_groups": [],
+  "coverage": {
+    "recommended_pct": 0,
+    "recommended_present": 0,
+    "recommended_total": 3,
+    "required_pct": 75,
+    "required_present": 3,
+    "required_total": 4
+  },
+  "coverage_status": "incomplete",
+  "document_classes": [],
+  "missing_recommended_document_classes": [
+    "financial_analysis",
+    "compliance_certificate",
+    "insurance_schedule"
+  ],
+  "missing_required_document_classes": [
+    "title_extract"
+  ],
+  "object_type": "coverage_summary",
+  "present_document_classes": [
+    "debt_statement",
+    "rent_roll",
+    "valuation_report"
+  ],
+  "readiness": {
+    "blockers": [
+      "A required document class is missing: title_extract.",
+      "A key claim is not traced to a located place in a document."
+    ],
+    "blocking_reasons": [],
+    "publish_ready": false,
+    "status": "review",
+    "verify_ready": false,
+    "warnings": [],
+    "warnings_detail": []
+  },
+  "recommended_document_classes": [
+    "financial_analysis",
+    "compliance_certificate",
+    "insurance_schedule"
+  ],
+  "required_document_classes": [
+    "valuation_report",
+    "title_extract",
+    "rent_roll",
+    "debt_statement"
+  ],
+  "schema_version": "v2",
+  "stale_document_classes": [],
+  "stale_documents": []
+}

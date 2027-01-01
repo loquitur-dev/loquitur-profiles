@@ -1,0 +1,19 @@
+{
+  "vector_format": "loquitur.verdict_horizon_vector.v1",
+  "id": "verdict_horizon.adversarial_leap",
+  "kind": "verdict_horizon",
+  "category": "adversarial",
+  "description": "2028-02-29 plus 365 days is 2029-02-28.",
+  "input": {
+    "issued_at": "2028-02-29T12:00:00Z",
+    "effective_at": null,
+    "horizon_days": 365,
+    "clock": "2029-02-28T12:00:00Z"
+  },
+  "expected": {
+    "refusal": null,
+    "base": "2028-02-29",
+    "stale_on": "2029-02-28",
+    "state": "current"
+  }
+}

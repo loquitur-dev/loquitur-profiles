@@ -1,0 +1,20 @@
+{
+  "fund_nav": {
+    "1.0.0-preview.3": {
+      "digests": [
+        "sha256:8b70b4e560aa1dfe766372811403a06ed8542f38748b7927eda8d740736ed6be",
+        "sha256:a379c92ce507ad7fd428b61b477c28db893ee20b1c1d24af3978f25c984f7afc"
+      ],
+      "status": "current"
+    }
+  },
+  "property": {
+    "1.0.0-preview.2": {
+      "digests": [
+        "sha256:d168b64a2cb4bee138caa667a2189a25aaf8d89ff9d0c308d33e2f1a4acf020b",
+        "sha256:5ac52265a05cb2d6122231e6f46925b074d8c6b03cd68fdef441c57072188bed"
+      ],
+      "status": "current"
+    }
+  }
+}
