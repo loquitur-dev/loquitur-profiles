@@ -5,7 +5,7 @@
   "version": "1.0.0-preview.3",
   "status": "current",
   "note": "Released as a reference preview while the protocol is in preview Alpha. 1.0.0-preview.3 is a preview label: the rules are not validated.",
-  "publication": "Not published: kept in a local repository.",
+  "publication": "Published at https://github.com/loquitur-dev/loquitur-profiles",
   "parameters_notice": "Every number in this pack states its basis. A number marked example_without_source is an example parameter: it is not an industry standard and not advice.",
   "policy_pack_sha256": "sha256:a379c92ce507ad7fd428b61b477c28db893ee20b1c1d24af3978f25c984f7afc",
   "evidence_model_sha256": "sha256:8b70b4e560aa1dfe766372811403a06ed8542f38748b7927eda8d740736ed6be",

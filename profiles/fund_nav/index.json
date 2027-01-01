@@ -3,7 +3,7 @@
   "profile_id": "loquitur.profile.fund_nav",
   "policy_id": "loquitur.policy.fund_nav",
   "note": "Released as a reference preview while the protocol is in preview Alpha. 1.0.0-preview.3 is a preview label: the rules are not validated.",
-  "publication": "Not published: kept in a local repository.",
+  "publication": "Published at https://github.com/loquitur-dev/loquitur-profiles",
   "releases": [
     {
       "version": "1.0.0-preview.3",
